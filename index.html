@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#b5121b" />
+  <title>DemirBank — оценка обслуживания</title>
+  <style>
+    :root {
+      --red: #b5121b;
+      --red-d: #8e0e16;
+      --bg: #f5f5f7;
+      --surface: #fff;
+      --ink: #1c1c1e;
+      --muted: #6b6b70;
+      --star-off: #d8d8dc;
+      --star-on: #f5b800;
+      --radius: 16px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 1rem 1rem calc(1.5rem + var(--safe-bottom));
+    }
+    .shell { max-width: 420px; margin: 0 auto; }
+    .bar {
+      text-align: center;
+      padding: 0.5rem 0 1.25rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 1.5rem 1.25rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,.06);
+    }
+    h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+    .staff-line {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .staff-line strong { color: var(--ink); font-weight: 600; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+      text-align: center;
+    }
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .stars button {
+      width: 52px;
+      height: 52px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      font-size: 2.35rem;
+      line-height: 1;
+      color: var(--star-off);
+      transition: transform 0.12s ease, color 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .stars button.on { color: var(--star-on); }
+    .stars button:active { transform: scale(0.92); }
+    .stars button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 8px; }
+    .star-hint {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-height: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .types {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .types label {
+      cursor: pointer;
+      font-size: 0.82rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid #e5e5ea;
+      background: #fafafa;
+      user-select: none;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .types input { position: absolute; opacity: 0; pointer-events: none; }
+    .types label:has(input:checked) {
+      border-color: var(--red);
+      background: #fff5f5;
+      color: var(--red-d);
+      font-weight: 600;
+    }
+    .optional {
+      text-align: center;
+      font-size: 0.68rem;
+      color: #aaa;
+      margin: -0.5rem 0 1rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+      border: 1.5px solid #e5e5ea;
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      font: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px var(--red-glow, rgba(181,18,27,.12));
+    }
+    .submit {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(180deg, var(--red) 0%, var(--red-d) 100%);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .submit:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .submit:not(:disabled):active { transform: scale(0.98); }
+    .thanks {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .thanks.show { display: block; }
+    .thanks .icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: #e8f8ee;
+      color: #1a8f4a;
+      font-size: 2rem;
+      line-height: 64px;
+    }
+    .thanks h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .thanks p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+    .mock-note {
+      margin-top: 1rem;
+      font-size: 0.65rem;
+      color: #bbb;
+      text-align: center;
+    }
+    .form-wrap.hide { display: none; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <p class="bar">DemirBank</p>
+
+    <div class="card">
+      <div id="formWrap" class="form-wrap">
+        <h1>Уважаемый клиент, оцените качество обслуживания</h1>
+        <p class="staff-line">Сотрудник: <strong id="staffName">Miraida Talipova</strong></p>
+
+        <p class="section-label">Ваша оценка</p>
+        <div class="stars" role="group" aria-label="Оценка от 1 до 5 звёзд">
+          <button type="button" data-value="1" aria-label="1 звезда">★</button>
+          <button type="button" data-value="2" aria-label="2 звезды">★</button>
+          <button type="button" data-value="3" aria-label="3 звезды">★</button>
+          <button type="button" data-value="4" aria-label="4 звезды">★</button>
+          <button type="button" data-value="5" aria-label="5 звёзд">★</button>
+        </div>
+        <p class="star-hint" id="starHint">Нажмите на звёзды</p>
+
+        <p class="section-label">Тип обслуживания <span style="font-weight:400;text-transform:none;letter-spacing:0">(необязательно)</span></p>
+        <p class="optional">Можно пропустить и сразу отправить оценку</p>
+        <div class="types">
+          <label><input type="radio" name="service" value="transfer" />Перевод</label>
+          <label><input type="radio" name="service" value="card" />Карта</label>
+          <label><input type="radio" name="service" value="fx" />Конвертация</label>
+          <label><input type="radio" name="service" value="other" />Другое</label>
+        </div>
+
+        <p class="section-label">Комментарий <span style="font-weight:400;text-transform:none">(необязательно)</span></p>
+        <textarea id="comment" placeholder="Короткий комментарий…" maxlength="500"></textarea>
+
+        <button type="button" class="submit" id="submitBtn" disabled>Отправить оценку</button>
+      </div>
+
+      <section class="thanks" id="thanks" aria-live="polite">
+        <div class="icon" aria-hidden="true">✓</div>
+        <h2>Спасибо!</h2>
+        <p id="thanksText">Ваша оценка учтена.</p>
+      </section>
+    </div>
+
+    <p class="mock-note">Демо-страница · оценка никуда не отправляется и не сохраняется</p>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const staff = params.get("staff") || params.get("s") || "Miraida Talipova";
+      const branch = params.get("branch") || "001";
+      const staffId = params.get("staffId") || "MOCK-001";
+
+      document.getElementById("staffName").textContent = staff;
+
+      const hints = [
+        "Нажмите на звёзды",
+        "Плохо",
+        "Так себе",
+        "Нормально",
+        "Хорошо",
+        "Отлично!"
+      ];
+
+      const stars = document.querySelectorAll(".stars button");
+      const hintEl = document.getElementById("starHint");
+      const submitBtn = document.getElementById("submitBtn");
+      let rating = 0;
+
+      function setRating(value) {
+        rating = value;
+        stars.forEach((btn) => {
+          const v = Number(btn.dataset.value);
+          btn.classList.toggle("on", v <= value);
+        });
+        hintEl.textContent = hints[value] || hints[0];
+        submitBtn.disabled = value < 1;
+      }
+
+      stars.forEach((btn) => {
+        btn.addEventListener("click", () => setRating(Number(btn.dataset.value)));
+      });
+
+      submitBtn.addEventListener("click", () => {
+        const service = document.querySelector('input[name="service"]:checked');
+        const payload = {
+          id: "fb-" + Date.now(),
+          staff,
+          staffId,
+          branch,
+          rating,
+          serviceType: service ? service.value : null,
+          comment: document.getElementById("comment").value.trim() || null,
+          submittedAt: new Date().toISOString()
+        };
+
+        // Presentation page: the rating is shown back to the customer and is neither stored nor sent.
+        void payload;
+
+        document.getElementById("formWrap").classList.add("hide");
+        const thanks = document.getElementById("thanks");
+        thanks.classList.add("show");
+        document.getElementById("thanksText").textContent =
+          "Ваша оценка: " + rating + " из 5. Благодарим за обратную связь.";
+      });
+    })();
+  </script>
+</body>
+</html>
