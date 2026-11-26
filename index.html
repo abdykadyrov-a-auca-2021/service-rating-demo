@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#b5121b" />
-  <title>DemirBank — оценка обслуживания</title>
+  <title>DemirBank — rate our service</title>
   <style>
     :root {
       --red: #b5121b;
@@ -194,42 +194,42 @@
 
     <div class="card">
       <div id="formWrap" class="form-wrap">
-        <h1>Уважаемый клиент, оцените качество обслуживания</h1>
-        <p class="staff-line">Сотрудник: <strong id="staffName">Miraida Talipova</strong></p>
+        <h1>Dear customer, please rate our service</h1>
+        <p class="staff-line">Served by: <strong id="staffName">Miraida Talipova</strong></p>
 
-        <p class="section-label">Ваша оценка</p>
-        <div class="stars" role="group" aria-label="Оценка от 1 до 5 звёзд">
-          <button type="button" data-value="1" aria-label="1 звезда">★</button>
-          <button type="button" data-value="2" aria-label="2 звезды">★</button>
-          <button type="button" data-value="3" aria-label="3 звезды">★</button>
-          <button type="button" data-value="4" aria-label="4 звезды">★</button>
-          <button type="button" data-value="5" aria-label="5 звёзд">★</button>
+        <p class="section-label">Your rating</p>
+        <div class="stars" role="group" aria-label="Rating from 1 to 5 stars">
+          <button type="button" data-value="1" aria-label="1 star">★</button>
+          <button type="button" data-value="2" aria-label="2 stars">★</button>
+          <button type="button" data-value="3" aria-label="3 stars">★</button>
+          <button type="button" data-value="4" aria-label="4 stars">★</button>
+          <button type="button" data-value="5" aria-label="5 stars">★</button>
         </div>
-        <p class="star-hint" id="starHint">Нажмите на звёзды</p>
+        <p class="star-hint" id="starHint">Tap the stars</p>
 
-        <p class="section-label">Тип обслуживания <span style="font-weight:400;text-transform:none;letter-spacing:0">(необязательно)</span></p>
-        <p class="optional">Можно пропустить и сразу отправить оценку</p>
+        <p class="section-label">Type of service <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></p>
+        <p class="optional">You can skip this and send your rating right away</p>
         <div class="types">
-          <label><input type="radio" name="service" value="transfer" />Перевод</label>
-          <label><input type="radio" name="service" value="card" />Карта</label>
-          <label><input type="radio" name="service" value="fx" />Конвертация</label>
-          <label><input type="radio" name="service" value="other" />Другое</label>
+          <label><input type="radio" name="service" value="transfer" />Transfer</label>
+          <label><input type="radio" name="service" value="card" />Card</label>
+          <label><input type="radio" name="service" value="fx" />Currency exchange</label>
+          <label><input type="radio" name="service" value="other" />Other</label>
         </div>
 
-        <p class="section-label">Комментарий <span style="font-weight:400;text-transform:none">(необязательно)</span></p>
-        <textarea id="comment" placeholder="Короткий комментарий…" maxlength="500"></textarea>
+        <p class="section-label">Comment <span style="font-weight:400;text-transform:none">(optional)</span></p>
+        <textarea id="comment" placeholder="A short comment…" maxlength="500"></textarea>
 
-        <button type="button" class="submit" id="submitBtn" disabled>Отправить оценку</button>
+        <button type="button" class="submit" id="submitBtn" disabled>Send rating</button>
       </div>
 
       <section class="thanks" id="thanks" aria-live="polite">
         <div class="icon" aria-hidden="true">✓</div>
-        <h2>Спасибо!</h2>
-        <p id="thanksText">Ваша оценка учтена.</p>
+        <h2>Thank you!</h2>
+        <p id="thanksText">Your rating has been received.</p>
       </section>
     </div>
 
-    <p class="mock-note">Демо-страница · оценка никуда не отправляется и не сохраняется</p>
+    <p class="mock-note">Demo page · the rating is not sent or stored anywhere</p>
   </div>
 
   <script>
@@ -242,12 +242,12 @@
       document.getElementById("staffName").textContent = staff;
 
       const hints = [
-        "Нажмите на звёзды",
-        "Плохо",
-        "Так себе",
-        "Нормально",
-        "Хорошо",
-        "Отлично!"
+        "Tap the stars",
+        "Poor",
+        "Fair",
+        "Good",
+        "Very good",
+        "Excellent!"
       ];
 
       const stars = document.querySelectorAll(".stars button");
@@ -289,7 +289,7 @@
         const thanks = document.getElementById("thanks");
         thanks.classList.add("show");
         document.getElementById("thanksText").textContent =
-          "Ваша оценка: " + rating + " из 5. Благодарим за обратную связь.";
+          "Your rating: " + rating + " out of 5. Thank you for your feedback.";
       });
     })();
   </script>
